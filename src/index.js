@@ -8,6 +8,16 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
+app.get('/', (_, res) => {
+  res.json({
+    message: 'CodeVector Products API',
+    endpoints: {
+      health: '/health',
+      products: '/products?limit=20'
+    }
+  });
+});
+
 app.get('/health', (_, res) => res.json({ ok: true }));
 
 app.get('/products', async (req, res) => {
